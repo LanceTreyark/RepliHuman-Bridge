@@ -8,7 +8,6 @@ import {
   type ChannelPlugin,
 } from "openclaw/plugin-sdk/core";
 import { resolveBridgeConfig, sendBridgeMessage } from "./send.js";
-import { monitorBridgeProvider } from "./monitor.js";
 import { getBridgeRuntime } from "./runtime.js";
 import type { BridgeConfig } from "./types.js";
 
@@ -137,6 +136,7 @@ export const bridgePlugin: ChannelPlugin<ResolvedBridgeAccount, any> = {
       if (ctx.abortSignal?.aborted) {
         throw new Error("Bridge: abort signal already aborted before start");
       }
+      const { monitorBridgeProvider } = await import("./monitor.js");
       const { stop } = await monitorBridgeProvider({
         config: ctx.cfg as BridgeConfig,
         runtime: ctx.runtime,

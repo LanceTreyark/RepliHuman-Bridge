@@ -47,7 +47,7 @@ export async function sendBridgeMessage(
   opts?: { token?: string; url?: string },
 ): Promise<{ messageId: string }> {
   const core = getBridgeRuntime();
-  const cfg = resolveBridgeConfig(core.config.loadConfig() as BridgeConfig);
+  const cfg = resolveBridgeConfig(core.config.current() as BridgeConfig);
   const token = opts?.token || cfg.token;
   const url = opts?.url || cfg.url;
   const resolvedChannelId = String(channelId || cfg.defaultTo || cfg.channelId || "1").trim();

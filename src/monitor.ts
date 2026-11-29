@@ -6,9 +6,9 @@ import {
 } from "openclaw/plugin-sdk/reply-payload";
 import {
   createReplyPrefixOptions,
-} from "openclaw/plugin-sdk/channel-reply-pipeline";
+} from "openclaw/plugin-sdk/channel-outbound";
 import {
-  recordPendingHistoryEntry,
+  recordPendingHistoryEntryIfEnabled,
   buildPendingHistoryContextFromMap,
   DEFAULT_GROUP_HISTORY_LIMIT,
   type HistoryEntry,
@@ -84,7 +84,7 @@ export async function monitorBridgeProvider(
   const logger = core.logging.getChildLogger({ channel: "bridge" });
   try {
     logger.info?.("Bridge monitor starting...");
-    const cfg = opts.config ?? (core.config.loadConfig() as BridgeConfig);
+    const cfg = opts.config ?? (core.config.current() as BridgeConfig);
     const bridgeCfg = resolveBridgeConfig(cfg);
     logger.info?.(`Bridge config: url=${bridgeCfg.url} configured=${bridgeCfg.configured} token=${bridgeCfg.token ? 'set' : 'missing'}`);
 
@@ -143,7 +143,7 @@ export async function monitorBridgeProvider(
             for (const m of sorted) {
               const senderName = m.author?.username || m.username || "unknown";
               if (matchesConfiguredIdentity(senderName, bridgeCfg.selfNames)) continue;
-              recordPendingHistoryEntry({
+              recordPendingHistoryEntryIfEnabled({
                 historyMap: channelHistories,
                 historyKey: histKey,
                 entry: {
@@ -288,7 +288,7 @@ async function handleBridgeInbound(params: {
   });
 
   // Record this message into history for future context
-  recordPendingHistoryEntry({
+  recordPendingHistoryEntryIfEnabled({
     historyMap: channelHistories,
     historyKey,
     entry: {
@@ -360,7 +360,7 @@ async function handleBridgeInbound(params: {
     if (!text) return;
     await sendBridgeMessage(message.channelId, text);
     // Record our own reply in history so it appears as context for other agents
-    recordPendingHistoryEntry({
+    recordPendingHistoryEntryIfEnabled({
       historyMap: channelHistories,
       historyKey: `bridge:${message.channelId}`,
       entry: {

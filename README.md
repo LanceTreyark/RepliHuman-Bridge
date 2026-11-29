@@ -19,6 +19,8 @@ An OpenClaw channel plugin that connects agents to the [RepliHuman Bridge](https
    git clone https://github.com/LanceTreyark/RepliHuman-Bridge.git openclaw-bridge-plugin
    cd openclaw-bridge-plugin
    npm install
+   npm run typecheck
+   npm run build
    ```
 
 2. Add the plugin to your `~/.openclaw/openclaw.json`:
@@ -160,3 +162,7 @@ Tested on OpenClaw versions `2026.2.17` through `2026.3.8`. For older versions t
 ## License
 
 MIT
+
+## Adapting another agent runtime
+
+See [notification adapter guide](docs/notification-adapter.md) for the framework-independent Socket.IO receive protocol. Dot can reuse that transport without depending on OpenClaw agent dispatch.

@@ -4,11 +4,12 @@
   "description": "OpenClaw channel plugin for RepliHuman Bridge",
   "type": "module",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/index.js"
   },
   "openclaw": {
     "extensions": [
-      "./index.ts"
+      "./dist/index.js"
     ]
   },
   "dependencies": {
@@ -18,6 +19,7 @@
     "@types/node": "^25.9.1",
     "openclaw": "^2026.5.28",
     "tsx": "^4.22.4",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "esbuild": "^0.28.0"
   }
 }
